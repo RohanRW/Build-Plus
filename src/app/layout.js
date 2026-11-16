@@ -17,6 +17,8 @@ const montserrat = Montserrat({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || site.url;
+const description =
+  "Build Plus helps landowners in Dhaka develop their property, from feasibility and design through construction and handover.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,15 +26,15 @@ export const metadata = {
     default: `${site.name} - ${site.tagline}`,
     template: `%s | ${site.name}`,
   },
-  description:
-    "Build Plus is a turnkey development partner for landowners. One professional team manages design, engineering, approvals, construction and handover.",
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
     title: `${site.name} - ${site.tagline}`,
-    description: site.subTagline,
+    description,
     url: siteUrl,
-    images: [{ url: "/logo-lockup.png", width: 1952, height: 1384 }],
+    images: [{ url: "/images/hero-poster.jpg", alt: "Build Plus" }],
   },
   icons: {
     icon: { url: "/emblem-blue.svg", type: "image/svg+xml" },
@@ -40,6 +42,26 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const organisation = process.env.NEXT_PUBLIC_SITE_URL
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: site.name,
+        url: siteUrl,
+        logo: new URL("/Logo-side-blue.svg", siteUrl).toString(),
+        telephone: site.contact.phone,
+        email: site.contact.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.contact.addressLines.slice(0, 2).join(", "),
+          addressLocality: "Dhaka",
+          postalCode: "1229",
+          addressCountry: "BD",
+        },
+        sameAs: site.social.map((profile) => profile.href),
+      }
+    : null;
+
   return (
     // suppressHydrationWarning: the inline script below sets data-js on this
     // element before React hydrates, which React would otherwise flag.
@@ -61,6 +83,12 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="flex min-h-full flex-col bg-canvas">
+        {organisation && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }}
+          />
+        )}
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

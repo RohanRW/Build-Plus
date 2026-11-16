@@ -6,12 +6,13 @@ import Reveal from "@/components/reveal";
 import { Section } from "@/components/section";
 import { PACKAGE_OPTIONS } from "@/lib/landowner-schema";
 import { site, whatsappUrl } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Discuss Your Land",
-  description:
-    "Have land you are considering developing? Share the basic details and the BuildPlus team will begin with an initial development discussion.",
-};
+export const metadata = pageMetadata(
+  "/discuss-your-land",
+  "Discuss Your Land",
+  "Considering a development on your land? Share the basic details with Build Plus to start a discussion about your project.",
+);
 
 /** Matches ?package=premium from the Packages page. */
 function resolvePackage(value) {
@@ -62,9 +63,6 @@ export default async function DiscussYourLandPage({ searchParams }) {
               <h2 className="text-2xl font-extrabold sm:text-3xl">
                 Tell us about your land
               </h2>
-              <p className="mt-3 text-slate">
-                Six fields. No obligation, and no site visit required to start.
-              </p>
             </Reveal>
 
             <Reveal delay={0.1} className="mt-10">
@@ -77,7 +75,7 @@ export default async function DiscussYourLandPage({ searchParams }) {
             delay={0.15}
             className="h-fit border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
           >
-            <h2 className="eyebrow">Contact BuildPlus</h2>
+            <h2 className="eyebrow">Contact Build Plus</h2>
 
             <dl className="mt-7 space-y-6 text-sm">
               <div>

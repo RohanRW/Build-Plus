@@ -5,7 +5,7 @@ export const services = {
     eyebrow: "Services",
     title: "The project can be structured around your requirements",
     body:
-      "The appropriate structure will be recommended after understanding your project.",
+      "We recommend the most suitable service after reviewing your project requirements.",
   },
 
   // Order here is the order shown on the page.
@@ -17,7 +17,7 @@ export const services = {
       summary:
         "We handle the entire project from concept to final handover — feasibility, survey, design, approvals, construction, quality control and completion. You receive a fully completed building.",
       includes: [
-        "Feasibility cost & BOQ",
+        "Feasibility assessment, cost planning & bill of quantities (BOQ)",
         "Digital survey",
         "Soil test",
         "Architectural & structural design",

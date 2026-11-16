@@ -3,12 +3,13 @@ import ProjectCard from "@/components/project-card";
 import Reveal from "@/components/reveal";
 import { Section, SectionHeading } from "@/components/section";
 import { experience } from "@/content/experience";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Experience",
-  description:
-    "The Ray White Ltd. development experience behind BuildPlus — selected residential and commercial developments in Bashundhara R/A and Jolshiri Abashon.",
-};
+export const metadata = pageMetadata(
+  "/experience",
+  "Development Experience",
+  "Explore residential and commercial developments by Ray White Ltd. in Bashundhara R/A and Jolshiri Abashon, the experience behind Build Plus.",
+);
 
 export default function ExperiencePage() {
   const { rayWhiteDevelopments } = experience;

@@ -5,6 +5,16 @@ a Ray White Ltd. venture.
 
 Built with Next.js (App Router, JavaScript), React and Tailwind CSS v4.
 
+## SEO deployment setup
+
+Set `NEXT_PUBLIC_SITE_URL` to the final public origin (for example,
+`https://www.yourdomain.com`) in the hosting environment before building.
+The local fallback in `src/content/site.js` is a placeholder and must not be
+used for a public deployment. This value controls canonical links, social
+preview URLs, organization structured data, `robots.txt` and `sitemap.xml`.
+After deployment, verify the domain in Google Search Console and submit
+`/sitemap.xml`. Keep the business address, hours and project details current.
+
 ## Running locally
 
 ```bash

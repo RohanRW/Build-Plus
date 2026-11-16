@@ -12,7 +12,7 @@ export const site = {
   // The logo lockup already carries "Your Land, Our Expertise", so the
   // tagline is never set again in type next to the logo. It stays here
   // only for page titles and social previews.
-  tagline: "Your Land, We Develop, Your Building",
+  tagline: "Turnkey Development for Landowners",
   subTagline: "From Land to Landmark.",
 
   // TODO(content): confirm the live domain. Used for canonical URLs,
@@ -27,7 +27,7 @@ export const site = {
     whatsappLabel: "Chat with Build Plus",
     email: "buildplusbangladesh@gmail.com",
     addressLines: [
-      "Level 5, Suit 605 & 606, Rupayan Shopping Square",
+      "Level 5, Suites 605 & 606, Rupayan Shopping Square",
       "Plot 02 Sayem Sobhan Anvir Rd",
       "Dhaka 1229, Bangladesh",
     ],

@@ -13,7 +13,7 @@ export const about = {
     title: "One team, accountable from concept to handover",
     paragraphs: [
       "Build Plus is a turnkey development venture of Ray White Ltd., created to provide landowners with a professionally managed approach to developing their property.",
-      "From feasibility and architectural planning to engineering, budgeting, procurement, construction, quality control and final handover, BuildPlus brings the entire development process under one responsible team.",
+      "From feasibility and architectural planning to engineering, budgeting, procurement, construction, quality control and final handover, Build Plus brings the entire development process under one responsible team.",
       "Our approach is supported by the development experience of Ray White Ltd., combining a developer's perspective with structured project management, technical coordination and attention to quality.",
     ],
     /*
@@ -68,15 +68,15 @@ export const about = {
 
   whyWeExist: {
     eyebrow: "Why Build Plus Exists",
-    title: "A valuable land deserves a valuable building",
+    title: "Your valuable land deserves a valuable building",
     paragraphs: [
       "You already own the most important part of the project — the land. But developing a building requires much more than hiring a contractor. It requires architectural planning, engineering, approvals, budgeting, procurement, construction supervision, quality control, finishing and coordination among many different professionals.",
-      "Our purpose is simple: from the first concept to final handover, one professional team manages the entire development process for you. You tell us what you want. BuildPlus takes responsibility for delivering the completed building.",
+      "Our purpose is simple: from the first concept to final handover, one professional team manages the entire development process for you. You tell us what you want. Build Plus takes responsibility for delivering the completed building.",
     ],
     ownership: {
       title: "You remain the owner",
       body:
-        "This is an important difference from a traditional land-sharing development model. Your land remains yours. You appoint BuildPlus to professionally develop the building on your behalf under the agreed contract structure. You control the project's requirements and investment. We provide the expertise and execution.",
+        "This is an important difference from a traditional land-sharing development model. Your land remains yours. You appoint Build Plus to professionally develop the building on your behalf under the agreed contract structure. You control the project's requirements and investment. We provide the expertise and execution.",
     },
   },
 
@@ -113,7 +113,7 @@ export const about = {
     ],
     gains: [
       {
-        name: "Less Headache",
+        name: "Fewer Headaches",
         body:
           "You don't need to manage workers, contractors, suppliers and everyday site problems.",
       },
@@ -145,7 +145,7 @@ export const about = {
       {
         name: "One Point of Accountability",
         body:
-          "You don't need to chase different consultants and contractors when a problem occurs. BuildPlus takes responsibility for coordinating the project.",
+          "You don't need to chase different consultants and contractors when a problem occurs. Build Plus takes responsibility for coordinating the project.",
       },
       {
         name: "Better Long-Term Value",

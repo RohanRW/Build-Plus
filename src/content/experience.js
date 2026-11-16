@@ -18,7 +18,7 @@ export const experience = {
     eyebrow: "The Record Behind Build Plus",
     title: "Selected developments",
     intro:
-      "Build Plus is backed by the development experience of Ray White Ltd. The following selected developments represent the architectural, engineering, project-management and construction expertise supporting the BuildPlus venture.",
+      "Build Plus is backed by the development experience of Ray White Ltd. These selected developments show the architectural, engineering, project management and construction expertise supporting the venture.",
     developerLabel: "A Ray White Ltd. Development",
     developer: "Ray White Ltd.",
 
@@ -82,7 +82,7 @@ export const experience = {
         landArea: "",
         status: "Near Completion",
         summary:
-          "A residential building nearing completion, with the largest typical unit sizes in the current portfolio.",
+          "A residential building nearing completion in Bashundhara R/A, with apartments measuring 2,478 and 2,570 square feet.",
         images: [
           {
             src: "/images/projects/lake-garden.jpg",

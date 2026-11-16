@@ -5,12 +5,13 @@ import PageHero from "@/components/page-hero";
 import Reveal from "@/components/reveal";
 import { about } from "@/content/about";
 import { home } from "@/content/home";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "About Us",
-  description:
-    "Build Plus is a development partner for landowners, backed by the team behind Ray White Ltd.'s luxury-development experience.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About Build Plus",
+  "Meet Build Plus, a Dhaka development partner helping landowners manage design, engineering, construction and handover, backed by Ray White Ltd.",
+);
 
 export default function AboutPage() {
   return (

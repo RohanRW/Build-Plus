@@ -7,12 +7,13 @@ import { ContentPending, Section, SectionHeading } from "@/components/section";
 import { services } from "@/content/services";
 import { home } from "@/content/home";
 import { primaryCta } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Services",
-  description:
-    "Complete Turnkey or Construction & Development — the project is structured around the landowner's requirements.",
-};
+export const metadata = pageMetadata(
+  "/services",
+  "Turnkey Development & Construction Services",
+  "Explore Build Plus turnkey development and construction services for landowners, from feasibility and design to site management and handover.",
+);
 
 export default function ServicesPage() {
   const missingDetail = services.models.some(

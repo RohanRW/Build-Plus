@@ -72,7 +72,7 @@ export const home = {
     { value: "2026", label: "Lake Garden Handover in December 2026" },
     { value: ONGOING_PROJECTS, label: "Ongoing Projects in Bashundhara R/A & Jolshiri Abashon" },
     { value: "40+", label: "Happy Customers" },
-    { value: "11+", label: "Upcomming Projects" },
+    { value: "11+", label: "Upcoming Projects" },
   ],
 
   rayWhiteVenture: {
@@ -81,7 +81,7 @@ export const home = {
     // TODO(content): confirm the exact wording of the Ray White Ltd.
     // relationship, and whether their logo should appear alongside ours.
     body:
-      "Backed by the team behind Ray White Ltd.'s luxury development experience, BuildPlus brings a developer's mindset to privately owned land.",
+      "Backed by the team behind Ray White Ltd.'s luxury development experience, Build Plus brings a developer's mindset to privately owned land.",
     showParentLogo: false, // TODO(assets): supply the Ray White Ltd. logo to enable
   },
 
@@ -240,7 +240,7 @@ export const home = {
     eyebrow: "Development Experience",
     title: "The record behind the venture",
     intro:
-      "Build Plus is backed by the development experience of Ray White Ltd. Selected developments below represent the architectural, engineering, project-management and construction expertise supporting the venture.",
+      "Build Plus is backed by the development experience of Ray White Ltd. The selected developments below show the architectural, engineering, project management and construction expertise supporting the venture.",
     // Cards pull from src/content/experience.js.
     featuredCount: 3,
     ctaLabel: "View our experience",

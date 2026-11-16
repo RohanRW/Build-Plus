@@ -6,12 +6,13 @@ import Reveal from "@/components/reveal";
 import { Section, SectionHeading } from "@/components/section";
 import { packages } from "@/content/packages";
 import { primaryCta } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Packages",
-  description:
-    "Standard, Premium and Luxury — indicative levels of architectural specification, materials, finishes and building systems from BuildPlus.",
-};
+export const metadata = pageMetadata(
+  "/packages",
+  "Development Packages",
+  "Compare Build Plus Standard, Premium and Luxury specification levels for your building project. Final scope is set after a project assessment.",
+);
 
 export default function PackagesPage() {
   return (
