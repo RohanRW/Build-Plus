@@ -15,9 +15,8 @@ export const site = {
   tagline: "Turnkey Development for Landowners",
   subTagline: "From Land to Landmark.",
 
-  // TODO(content): confirm the live domain. Used for canonical URLs,
-  // sitemap.xml, robots.txt and Open Graph tags.
-  url: "https://buildplus.example.com",
+  // Public domain for canonical URLs, sitemap.xml, robots.txt and social previews.
+  url: "https://www.buildplusbd.com",
 
   contact: {
     phone: "+880 1711-268261",

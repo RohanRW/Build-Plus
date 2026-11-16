@@ -42,25 +42,23 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const organisation = process.env.NEXT_PUBLIC_SITE_URL
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: site.name,
-        url: siteUrl,
-        logo: new URL("/Logo-side-blue.svg", siteUrl).toString(),
-        telephone: site.contact.phone,
-        email: site.contact.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: site.contact.addressLines.slice(0, 2).join(", "),
-          addressLocality: "Dhaka",
-          postalCode: "1229",
-          addressCountry: "BD",
-        },
-        sameAs: site.social.map((profile) => profile.href),
-      }
-    : null;
+  const organisation = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: siteUrl,
+    logo: new URL("/Logo-side-blue.svg", siteUrl).toString(),
+    telephone: site.contact.phone,
+    email: site.contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.contact.addressLines.slice(0, 2).join(", "),
+      addressLocality: "Dhaka",
+      postalCode: "1229",
+      addressCountry: "BD",
+    },
+    sameAs: site.social.map((profile) => profile.href),
+  };
 
   return (
     // suppressHydrationWarning: the inline script below sets data-js on this
@@ -83,12 +81,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="flex min-h-full flex-col bg-canvas">
-        {organisation && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }}
-          />
-        )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation).replace(/</g, "\\u003c") }}
+        />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
