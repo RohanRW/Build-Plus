@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { preload as preloadResource } from "react-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const IMAGE_DURATION_MS = 5000;
@@ -20,8 +21,14 @@ function subscribeReducedMotion(onChange) {
  * start each time its slide is shown, calling `onEnded` when it finishes
  * (or looping when there is no `onEnded`); with reduced motion it falls
  * back to its poster as a still image.
+ *
+ * `load` decides how much of a video the browser fetches before its slide
+ * is shown: "auto" buffers it, "none" fetches nothing but the poster. Only
+ * the showing video and the one after it are ever buffered, so the first
+ * video is not competing for bandwidth with the others on page load.
+ * `onBuffered` fires once the video can play through without stalling.
  */
-function SlideMedia({ slide, active, reducedMotion, eager, onEnded }) {
+function SlideMedia({ slide, active, reducedMotion, eager, load, onBuffered, onEnded }) {
   const videoRef = useRef(null);
   const isVideo = slide.type === "video";
   const showVideo = isVideo && !(reducedMotion && slide.poster);
@@ -48,7 +55,8 @@ function SlideMedia({ slide, active, reducedMotion, eager, onEnded }) {
         onEnded={active ? onEnded : undefined}
         playsInline
         autoPlay={active && !reducedMotion}
-        preload={eager ? "auto" : "metadata"}
+        preload={load}
+        onCanPlayThrough={onBuffered}
         aria-label={slide.alt}
         className="absolute inset-0 h-full w-full object-cover"
       />
@@ -79,7 +87,15 @@ export default function HeroSlider({ slides, label = "Construction imagery" }) {
   const count = slides.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  // The slide whose video has buffered enough to play through; until the
+  // showing video gets there, the next one waits to start downloading.
+  const [buffered, setBuffered] = useState(-1);
   const touchStartX = useRef(null);
+
+  // Fetch the first video's poster at high priority, alongside the page,
+  // so the card shows a picture straight away instead of an empty panel.
+  const firstPoster = slides[0]?.type === "video" ? slides[0].poster : null;
+  if (firstPoster) preloadResource(firstPoster, { as: "image", fetchPriority: "high" });
 
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -152,6 +168,11 @@ export default function HeroSlider({ slides, label = "Construction imagery" }) {
       >
         {slides.map((slide, index) => {
           const current = index === active;
+          const upNext = multiple && index === (active + 1) % count;
+          const load =
+            current || (upNext && (buffered === active || !activeIsVideo))
+              ? "auto"
+              : "none";
           return (
             <div
               key={slide.src}
@@ -168,6 +189,8 @@ export default function HeroSlider({ slides, label = "Construction imagery" }) {
                 active={current}
                 reducedMotion={reducedMotion}
                 eager={index === 0}
+                load={load}
+                onBuffered={current ? () => setBuffered(index) : undefined}
                 onEnded={multiple ? advance : undefined}
               />
             </div>

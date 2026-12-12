@@ -29,17 +29,20 @@ export const home = {
     slides: [
       {
         type: "video",
-        src: "/Video-1.mp4",
+        src: "/videos/hero-1.mp4",
+        poster: "/videos/hero-1-poster.webp",
         alt: "Tower crane above a building wrapped in scaffolding at sunset",
       },
       {
         type: "video",
-        src: "/Video-2.mp4",
+        src: "/videos/hero-2.mp4",
+        poster: "/videos/hero-2-poster.webp",
         alt: "Two tower cranes over a multi-storey residential building under construction",
       },
       {
         type: "video",
-        src: "/Video-3.mp4",
+        src: "/videos/hero-3.mp4",
+        poster: "/videos/hero-3-poster.webp",
         alt: "Tower cranes beside high-rise buildings against a clear sky",
       },
     ],
